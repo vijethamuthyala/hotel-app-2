@@ -1,0 +1,40 @@
+<form [formGroup]="reservationForm" (ngSubmit)="onSubmit()">
+    <div>
+        <label for="guestName">Guest Name:</label>
+        <input type="text" id="guestName" formControlName="guestName" required />
+        <div *ngIf="reservationForm.get('guestName')?.invalid && (reservationForm.get('guestName')?.touched || reservationForm.get('guestName')?.dirty)">
+          <small *ngIf="reservationForm.get('guestName')?.errors?.['required']">Name is required.</small>
+        </div>
+    </div>
+    <div>
+        <label for="guestEmail">Guest Email:</label>
+        <input type="email" id="guestEmail" formControlName="guestEmail" required />    
+        <div *ngIf="reservationForm.get('guestEmail')?.invalid && (reservationForm.get('guestEmail')?.touched || reservationForm.get('guestEmail')?.dirty)">
+          <small *ngIf="reservationForm.get('guestEmail')?.errors?.['required']">Email is required.</small>
+          <small *ngIf="reservationForm.get('guestEmail')?.errors?.['email']">Invalid email format.</small>
+    </div>
+    <div>
+        <label for="checkInDate">Check-In Date:</label>
+        <input type="date" id="checkInDate" formControlName="checkInDate" required />
+        <div *ngIf="reservationForm.get('checkInDate')?.invalid && (reservationForm.get('checkInDate')?.touched || reservationForm.get('checkInDate')?.dirty)">
+          <small *ngIf="reservationForm.get('checkInDate')?.errors?.['required']">Check-In Date is required.</small>
+        </div>
+    </div>
+    <div>
+        <label for="checkOutDate">Check-Out Date:</label>
+        <input type="date" id="checkOutDate" formControlName="checkOutDate" required />
+        <div *ngIf="reservationForm.get('checkOutDate')?.invalid && (reservationForm.get('checkOutDate')?.touched || reservationForm.get('checkOutDate')?.dirty)">
+          <small *ngIf="reservationForm.get('checkOutDate')?.errors?.['required']">Check-Out Date is required.</small>
+          <small *ngIf="reservationForm.get('checkOutDate')?.errors?.['dateRangeInvalid']">Check-Out Date must be after Check-In Date.</small>
+        </div>
+    </div>
+    <div>
+        <label for="roomNumber">Room Number:</label>
+        <input type="number" id="roomNumber" formControlName="roomNumber" required />
+        <div *ngIf="reservationForm.get('roomNumber')?.invalid && (reservationForm.get('roomNumber')?.touched || reservationForm.get('roomNumber')?.dirty)">
+          <small *ngIf="reservationForm.get('roomNumber')?.errors?.['required']">Room Number is required.</small>
+          <small *ngIf="reservationForm.get('roomNumber')?.errors?.['min']">Room Number must be at least 1.</small>
+        </div>
+    </div>
+    <button type="submit" [disabled]="reservationForm.invalid">Submit Reservation</button>
+</form>
